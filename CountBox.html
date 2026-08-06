@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Box Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #f4f6f9;
+      color: #333;
+    }
+
+    .controls {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input[type="number"] {
+      width: 80px;
+      padding: 8px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 9px 18px;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+
+    .btn-add {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .btn-add:hover {
+      background-color: #0056b3;
+    }
+
+    .btn-reset {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .btn-reset:hover {
+      background-color: #a71d2a;
+    }
+
+    .stats {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .box-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .box {
+      width: 50px;
+      height: 50px;
+      background-color: #28a745;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      border-radius: 6px;
+      animation: pop 0.2s ease-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Dynamic Box Counter</h2>
+
+  <div class="controls">
+    <label for="stepInput">Boxes per click:</label>
+    <input type="number" id="stepInput" value="3" min="1">
+
+    <button class="btn-add" onclick="addBoxes()">Add Boxes</button>
+    <button class="btn-reset" onclick="resetBoxes()">Reset</button>
+  </div>
+
+  <div class="stats">
+    Total Boxes: <strong id="totalCount">0</strong>
+  </div>
+
+  <div class="box-container" id="boxContainer"></div>
+
+  <script>
+    let totalBoxes = 0;
+
+    function addBoxes() {
+      const stepInput = document.getElementById('stepInput');
+      const container = document.getElementById('boxContainer');
+      
+      // Get the step value (default to 1 if invalid input)
+      const amountToAdd = parseInt(stepInput.value) || 1;
+
+      for (let i = 0; i < amountToAdd; i++) {
+        totalBoxes++;
+        const box = document.createElement('div');
+        box.className = 'box';
+        box.textContent = totalBoxes; // Displays the box number
+        container.appendChild(box);
+      }
+
+      // Update total display counter
+      document.getElementById('totalCount').textContent = totalBoxes;
+    }
+
+    function resetBoxes() {
+      totalBoxes = 0;
+      document.getElementById('boxContainer').innerHTML = '';
+      document.getElementById('totalCount').textContent = 0;
+    }
+  </script>
+
+</body>
+</html>
